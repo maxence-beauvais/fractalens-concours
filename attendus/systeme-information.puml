@@ -1,0 +1,39 @@
+@startuml
+'https://plantuml.com/ie-diagram
+
+hide circle
+skinparam linetype ortho
+
+entity "Client" as client {
+  * id : INTEGER <<generated>>
+  --
+  nom : VARCHAR(100)
+  email : VARCHAR(150)
+}
+
+entity "Commande" as commande {
+  * id : INTEGER <<generated>>
+  --
+  date_commande : DATETIME
+  * client_id : INTEGER <<FK>>
+}
+
+entity "Produit" as produit {
+  * id : INTEGER <<generated>>
+  --
+  nom : VARCHAR(100)
+  prix : DECIMAL(8,2)
+}
+
+entity "Ligne_commande" as ligne {
+  * commande_id : INTEGER <<FK>>
+  * produit_id : INTEGER <<FK>>
+  --
+  quantite : INTEGER
+  prix_unitaire : DECIMAL(8,2)
+}
+
+client ||--o{ commande
+commande ||--o{ ligne
+produit ||--o{ ligne
+@enduml
