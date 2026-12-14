@@ -20,6 +20,7 @@ return [
     'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
     'current_password' => 'Le mot de passe actuel est incorrect.',
     'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'enum' => 'La valeur sélectionnée pour :attribute est invalide.',
     'exists' => 'La valeur sélectionnée pour :attribute est invalide.',
     'file' => 'Le champ :attribute doit être un fichier.',
     'image' => 'Le champ :attribute doit être une image.',
@@ -47,6 +48,7 @@ return [
     'required' => 'Le champ :attribute est obligatoire.',
     'string' => 'Le champ :attribute doit être une chaîne de caractères.',
     'unique' => 'Cette valeur de :attribute est déjà utilisée.',
+    'uploaded' => 'Le fichier :attribute n\'a pas pu être téléversé : il dépasse peut-être la taille maximale autorisée par le serveur.',
 
     /*
     |--------------------------------------------------------------------------
@@ -61,6 +63,12 @@ return [
         'current_password' => 'mot de passe actuel',
         'title' => 'titre',
         'description' => 'description',
+        'command_line' => 'ligne de commande',
+        'width' => 'largeur',
+        'height' => 'hauteur',
+        'category' => 'catégorie',
+        'thumbnail' => 'vignette',
+        'large' => 'image en grande taille',
     ],
 
 ];
