@@ -59,6 +59,19 @@ php artisan storage:link
 - Layouts and reusable Blade components (`resources/views/components`).
 - Information system: see `attendus/systeme-information.md`.
 
+## Features (Sprint 9)
+
+- Complete model of the fractal images: title, description, command line, dimension, category (Julia, Mandelbrot or
+  Libre), author, creation date, thumbnail and large image.
+- Submission form (`/images/create`, route name: `images.create`), reserved to authenticated users and reachable from
+  the profile page. The uploaded files are stored in `storage/app/public/images/thumbnail` and
+  `storage/app/public/images/large`; only their paths are saved in the database.
+- List of the images submitted by a user on their profile page.
+
+The uploaded images are limited to 1 MB (thumbnail) and 2 MB (large image), which matches the default
+`upload_max_filesize` of PHP (2 MB). To accept larger files, raise `upload_max_filesize` and `post_max_size` in
+`php.ini`, then the limits of `App\Http\Requests\StoreImageRequest`.
+
 ## Team
 
 This project has been developed by:
