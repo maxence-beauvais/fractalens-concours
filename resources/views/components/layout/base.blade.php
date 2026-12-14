@@ -1,4 +1,3 @@
-<?php
 {{--
     Base HTML skeleton shared by every page of the application
     (head, fonts, assets). The other layouts are built on top of it.
