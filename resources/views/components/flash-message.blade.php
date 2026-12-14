@@ -6,6 +6,7 @@
     $messages = [
         'profile-information-updated' => 'Votre profil a été mis à jour.',
         'password-updated' => 'Votre mot de passe a été modifié.',
+        'image-submitted' => 'Votre image a été soumise au concours.',
     ];
     $status = session('status');
 @endphp
