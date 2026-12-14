@@ -1,30 +1,22 @@
-<x-layout.guest>
+<x-layout.guest title="Connexion">
+    <x-form.card title="Connexion" class="mx-auto max-w-md">
+        <x-slot:subtitle>
+            Pas encore inscrit ?
+            <a class="font-medium text-amber-700 hover:underline" href="{{ route('register') }}">Inscrivez-vous ici</a>
+        </x-slot:subtitle>
 
-    <x-slot name="title">Connexion</x-slot>
-    <div class="mx-auto max-w-xl">
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
 
-        <div
-            class="mt-7 bg-white border border-gray-200 rounded-xl shadow-2xs dark:bg-neutral-900 dark:border-neutral-700">
-            <div class="p-4 sm:p-7">
-                <div class="text-center">
-                    <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">Connexion</h1>
-                    <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                        Pas encore inscrit ?
-                        <a class="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium dark:text-blue-500"
-                           href="{{route('register')}}">
-                            Inscrivez-vous ici
-                        </a>
-                    </p>
-                </div>
+            <x-form.input name="email" type="email" label="Adresse e-mail" required autofocus autocomplete="username"/>
+            <x-form.input name="password" type="password" label="Mot de passe" required autocomplete="current-password"/>
 
+            <label class="mb-6 flex items-center gap-2 text-sm text-gray-700">
+                <input type="checkbox" name="remember" class="rounded border-gray-300 text-amber-600" @checked(old('remember'))>
+                Se souvenir de moi
+            </label>
 
-                <!-- Form -->
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
-                    <p>Connectez-vous à votre compte</p>
-                </form>
-                <!-- End Form -->
-            </div>
-        </div>
-    </div>
+            <x-form.button icon="fa-right-to-bracket">Se connecter</x-form.button>
+        </form>
+    </x-form.card>
 </x-layout.guest>
