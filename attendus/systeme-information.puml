@@ -27,14 +27,14 @@ entity "Image" as image {
   * title : VARCHAR(255)
   * description : TEXT
   * command_line : TEXT
-  * width : INTEGER
-  * height : INTEGER
-  * category : VARCHAR(20) <<julia | mandelbrot | libre>>
+  * width : INTEGER UNSIGNED
+  * height : INTEGER UNSIGNED
+  * category : VARCHAR(20) <<julia | mandelbrot | libre>> <<index>>
   * thumbnail_path : VARCHAR(255)
   * large_path : VARCHAR(255)
   average_rating : DECIMAL(3,1)
   * user_id : INTEGER <<FK>>
-  * created_at : DATETIME
+  created_at : DATETIME
   updated_at : DATETIME
 }
 
