@@ -1,30 +1,19 @@
-<x-layout.guest>
+<x-layout.guest title="Inscription">
+    <x-form.card title="Inscription" class="mx-auto max-w-md">
+        <x-slot:subtitle>
+            Déjà inscrit ?
+            <a class="font-medium text-amber-700 hover:underline" href="{{ route('login') }}">Connectez-vous ici</a>
+        </x-slot:subtitle>
 
-<x-slot name="title">Inscription</x-slot>
-    <div class="mx-auto max-w-xl">
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
 
-        <div
-            class="mt-7 bg-white border border-gray-200 rounded-xl shadow-2xs dark:bg-neutral-900 dark:border-neutral-700">
-            <div class="p-4 sm:p-7">
-                <div class="text-center">
-                    <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">Inscription</h1>
-                    <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                        Déjà inscrit ?
-                        <a class="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium dark:text-blue-500"
-                           href="{{route('login')}}">
-                            connectez-vous ici
-                        </a>
-                    </p>
-                </div>
+            <x-form.input name="name" label="Nom" required autofocus autocomplete="name"/>
+            <x-form.input name="email" type="email" label="Adresse e-mail" required autocomplete="username"/>
+            <x-form.input name="password" type="password" label="Mot de passe" required autocomplete="new-password"/>
+            <x-form.input name="password_confirmation" type="password" label="Confirmation du mot de passe" required autocomplete="new-password"/>
 
-
-                <!-- Form -->
-                <form method="POST" action="{{ route('register') }}">
-                    @csrf
-                    <p>Créez un compte pour accéder à votre tableau de bord</p>
-                </form>
-                <!-- End Form -->
-            </div>
-        </div>
-    </div>
+            <x-form.button icon="fa-user-plus">Créer mon compte</x-form.button>
+        </form>
+    </x-form.card>
 </x-layout.guest>
