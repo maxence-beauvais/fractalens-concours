@@ -1,3 +1,9 @@
+{{--
+    Main layout of the application: navigation bar, flash messages,
+    page content and footer.
+    Usage: <x-layout.app title="Page title"> ... </x-layout.app>
+--}}
+
 @props(['title' => null])
 <x-layout.base :title="$title" body-class="bg-stone-50">
     <x-layout.navbar/>
