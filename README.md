@@ -41,12 +41,23 @@ Or (if you prefer to use Vite for hot module replacement):
 composer run dev
 ```
 
-Actually, the application has 2 layouts: an application layout (`app.blade.php`) and a guest layout (`guest.blade.php`)
-for the authentication pages. The application layout is used for the welcome page and dashboard, and the guest layout is
-used for the authentication pages (login, register, etc.).  
-The welcome page is accessible at `/` (route name: `home`).
-The login and register pages are accessible at `/login` and `/register` respectively (actually empty, not implemented
-yet), and the dashboard page is accessible at `/dashboard` (only for authenticated users).
+To get fake data (users, a test administrator and fractal images with generated thumbnails), seed the database and
+create the link to the public storage (needed to display the thumbnails):
+
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+```
+
+## Features (Sprint 8)
+
+- Home page (`/`, route name: `home`), accessible to everyone: presentation of the contest, its rules, a random
+  selection of submitted images (title, author, average rating) and, for an authenticated user, their own images.
+- Registration, login and logout with Fortify.
+- Profile management (personal information and password), reserved to authenticated users.
+- Administrator role (`admin` attribute on `User`): an administrator can edit any profile.
+- Layouts and reusable Blade components (`resources/views/components`).
+- Information system: see `attendus/systeme-information.md`.
 
 ## Team
 
