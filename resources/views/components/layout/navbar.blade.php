@@ -1,4 +1,3 @@
-<?php
 {{--
     Navigation bar of the main layout. Its links depend on whether the user
     is authenticated. On small screens, the links are folded into a menu.
