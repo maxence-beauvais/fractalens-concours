@@ -44,18 +44,20 @@
         @endif
     </div>
 
-    {{-- Submission of a new image (only on one's own profile) --}}
-    @if ($isOwnProfile)
-        <div class="mt-12 flex justify-end">
-            <a href="{{ route('images.create') }}"
-               class="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-amber-700">
-                <i class="fa-solid fa-upload"></i> Soumettre une image
-            </a>
-        </div>
-    @endif
+    {{-- Images of the user, with the submission of a new image (only on one's own profile) --}}
+    <section class="mt-12">
+        @if ($isOwnProfile)
+            <div class="mb-4 flex justify-end">
+                <a href="{{ route('images.create') }}"
+                   class="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-amber-700">
+                    <i class="fa-solid fa-upload"></i> Soumettre une image
+                </a>
+            </div>
+        @endif
 
-    <x-image-list :images="$images"
-                  :empty="$isOwnProfile ? 'Vous n\'avez pas encore soumis d\'image.' : 'Aucune image soumise.'"/>
+        <x-image-list :images="$images"
+                      :empty="$isOwnProfile ? 'Vous n\'avez pas encore soumis d\'image.' : 'Aucune image soumise.'"/>
+    </section>
 
     {{-- Administration: links to the profiles of all the users --}}
     @if ($users)
