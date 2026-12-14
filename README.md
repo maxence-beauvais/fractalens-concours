@@ -63,7 +63,8 @@ php artisan storage:link
 
 This project has been developed by:
 
-- Your Name Here (initials: YNH)
-- Your Name Here (initials: YNH)
-- Your Name Here (initials: YNH)
-- Your Name Here (initials: YNH)
+- Beauvais Maxence (initials: BM)
+- Dubreucq Kevin (initials: DK)
+- Vanstraceele Lucas (initials: VL)
+- Barloy Thomas (initials: BT)
+

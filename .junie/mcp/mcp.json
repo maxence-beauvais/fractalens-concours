@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Users\\melan\\.config\\herd-lite\\bin\\php.exe",
+            "args": [
+                "C:\\Users\\melan\\Desktop\\Cours\\BUT 2 INFO A\\S3\\SAE\\fractalens-concours\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
