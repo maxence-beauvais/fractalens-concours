@@ -1,35 +1,19 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{{--
+    Layout of the authentication pages (login, register): a simple
+    header with a link to the home page, and the centered content.
+    Usage: <x-layout.guest title="Page title"> ... </x-layout.guest>
+--}}
+@props(['title' => null])
+<x-layout.base :title="$title" body-class="bg-linear-to-b from-amber-600 to-amber-300">
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+        <x-layout.logo class="text-white"/>
+    </header>
 
-    <title>{{ $title ?? 'Fractalens Concours' }}</title>
+    <main class="w-full px-4 py-8 grow">
+        <x-flash-message/>
 
-    @fonts
+        {{ $slot }}
+    </main>
 
-    <!-- Styles / Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-</head>
-<body class="min-h-screen bg-linear-to-b from-amber-600 to-amber-300 antialiased">
-<header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
-
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center text-white justify-between">
-            <nav class="flex items-center justify-end gap-4">
-            <a href="{{ route('home') }}" class="text-xl font-semibold tracking-tight">
-                <i class="fa-solid fa-house"></i>
-                Fractalens Concours
-            </a>
-            </nav>
-        </div>
-</header>
-<div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
-  {{ $slot }}
-</div>
-
-@if (Route::has('login'))
-    <div class="h-14.5 hidden lg:block"></div>
-@endif
-</body>
-</html>
+    <x-layout.footer class="bg-transparent text-amber-950 border-none"/>
+</x-layout.base>
