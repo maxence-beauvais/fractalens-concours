@@ -1,39 +1,44 @@
 @startuml
 'https://plantuml.com/ie-diagram
+' Système d'information - Sprint 8 : authentification et page d'accueil
 
 hide circle
 skinparam linetype ortho
 
-entity "Client" as client {
+entity "User" as user {
   * id : INTEGER <<generated>>
   --
-  nom : VARCHAR(100)
-  email : VARCHAR(150)
+  * name : VARCHAR(255)
+  * email : VARCHAR(255) <<unique>>
+  email_verified_at : DATETIME
+  * password : VARCHAR(255)
+  remember_token : VARCHAR(100)
+  * admin : BOOLEAN
+  two_factor_secret : TEXT
+  two_factor_recovery_codes : TEXT
+  two_factor_confirmed_at : DATETIME
+  created_at : DATETIME
+  updated_at : DATETIME
 }
 
-entity "Commande" as commande {
+entity "Image" as image {
   * id : INTEGER <<generated>>
   --
-  date_commande : DATETIME
-  * client_id : INTEGER <<FK>>
+  * title : VARCHAR(255)
+  thumbnail_path : VARCHAR(255)
+  average_rating : DECIMAL(3,1)
+  * user_id : INTEGER <<FK>>
+  created_at : DATETIME
+  updated_at : DATETIME
 }
 
-entity "Produit" as produit {
-  * id : INTEGER <<generated>>
-  --
-  nom : VARCHAR(100)
-  prix : DECIMAL(8,2)
-}
+note right of image
+  Modèle minimal (Sprint 8) : uniquement les champs
+  affichés sur la page d'accueil. Complété au Sprint 9.
+  average_rating sera calculée à partir des avis (Sprint 10).
+end note
 
-entity "Ligne_commande" as ligne {
-  * commande_id : INTEGER <<FK>>
-  * produit_id : INTEGER <<FK>>
-  --
-  quantite : INTEGER
-  prix_unitaire : DECIMAL(8,2)
-}
-
-client ||--o{ commande
-commande ||--o{ ligne
-produit ||--o{ ligne
+' Un utilisateur soumet 0 ou plusieurs images ;
+' une image a exactement un auteur.
+user ||--o{ image : soumet
 @enduml
