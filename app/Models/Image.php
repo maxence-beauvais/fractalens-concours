@@ -2,30 +2,58 @@
 
 namespace App\Models;
 
+use App\Enums\Category;
 use Database\Factories\ImageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 /**
  * A fractal image submitted to the contest.
  *
- * This is the minimal model used by the home page (Sprint 8).
+ * The files of the image are stored on the "public" disk, in the
+ * "images/thumbnail" and "images/large" directories: the database
+ * only contains their paths.
  *
  * @property int $id
  * @property string $title
- * @property string|null $thumbnail_path
+ * @property string $description
+ * @property string $command_line
+ * @property int $width
+ * @property int $height
+ * @property Category $category
+ * @property string $thumbnail_path
+ * @property string $large_path
  * @property float|null $average_rating
  * @property int $user_id
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
-#[Fillable(['title', 'thumbnail_path', 'average_rating'])]
+#[Fillable([
+    'title',
+    'description',
+    'command_line',
+    'width',
+    'height',
+    'category',
+    'thumbnail_path',
+    'large_path',
+    'average_rating',
+])]
 class Image extends Model
 {
     /** @use HasFactory<ImageFactory> */
     use HasFactory;
+
+    /** Directory of the public disk where the thumbnails are stored. */
+    public const string THUMBNAIL_DIRECTORY = 'images/thumbnail';
+
+    /** Directory of the public disk where the large images are stored. */
+    public const string LARGE_DIRECTORY = 'images/large';
 
     /**
      * Get the attributes that should be cast.
@@ -35,6 +63,9 @@ class Image extends Model
     protected function casts(): array
     {
         return [
+            'category' => Category::class,
+            'width' => 'integer',
+            'height' => 'integer',
             'average_rating' => 'float',
         ];
     }
@@ -50,13 +81,27 @@ class Image extends Model
     }
 
     /**
-     * Public URL of the thumbnail, or null if the image has none.
+     * Public URL of the thumbnail.
      */
-    public function thumbnailUrl(): ?string
+    public function thumbnailUrl(): string
     {
-        return $this->thumbnail_path === null
-            ? null
-            : Storage::disk('public')->url($this->thumbnail_path);
+        return Storage::disk('public')->url($this->thumbnail_path);
+    }
+
+    /**
+     * Public URL of the large image.
+     */
+    public function largeUrl(): string
+    {
+        return Storage::disk('public')->url($this->large_path);
+    }
+
+    /**
+     * Dimension of the image, for example "800 × 600".
+     */
+    public function dimension(): string
+    {
+        return $this->width.' × '.$this->height;
     }
 
     /**

@@ -1,6 +1,6 @@
 @startuml
 'https://plantuml.com/ie-diagram
-' Système d'information - Sprint 8 : authentification et page d'accueil
+' Système d'information - Sprint 9 : gestion des images fractales
 
 hide circle
 skinparam linetype ortho
@@ -25,17 +25,26 @@ entity "Image" as image {
   * id : INTEGER <<generated>>
   --
   * title : VARCHAR(255)
-  thumbnail_path : VARCHAR(255)
+  * description : TEXT
+  * command_line : TEXT
+  * width : INTEGER
+  * height : INTEGER
+  * category : VARCHAR(20) <<julia | mandelbrot | libre>>
+  * thumbnail_path : VARCHAR(255)
+  * large_path : VARCHAR(255)
   average_rating : DECIMAL(3,1)
   * user_id : INTEGER <<FK>>
-  created_at : DATETIME
+  * created_at : DATETIME
   updated_at : DATETIME
 }
 
 note right of image
-  Modèle minimal (Sprint 8) : uniquement les champs
-  affichés sur la page d'accueil. Complété au Sprint 9.
-  average_rating sera calculée à partir des avis (Sprint 10).
+  Modèle complet (Sprint 9).
+  Les fichiers sont stockés sur le serveur
+  (images/thumbnail et images/large) :
+  la base ne contient que leurs chemins.
+  average_rating sera calculée à partir
+  des avis au Sprint 10.
 end note
 
 ' Un utilisateur soumet 0 ou plusieurs images ;
