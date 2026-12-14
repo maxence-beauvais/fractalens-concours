@@ -43,6 +43,8 @@
             </x-form.card>
         @endif
     </div>
+    <x-image-list :images="$images"
+                  :empty="$isOwnProfile ? 'Vous n\'avez pas encore soumis d\'image.' : 'Aucune image soumise.'"/>
 
     {{-- Administration: links to the profiles of all the users --}}
     @if ($users)

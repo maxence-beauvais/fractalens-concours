@@ -56,6 +56,7 @@ class ProfileController extends Controller
         return view('profile.edit', [
             'user' => $user,
             'isOwnProfile' => $request->user()->is($user),
+            'images' => $user->images()->with('author')->latest()->get(),
             // An administrator can access the profile of any user.
             'users' => $request->user()->isAdmin() ? User::query()->orderBy('name')->get() : null,
         ]);
