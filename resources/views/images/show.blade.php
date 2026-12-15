@@ -28,4 +28,6 @@
             </dl>
         </div>
     </article>
+
+    <x-image-reviews :image="$image" :reviews="$reviews" class="mt-12"/>
 </x-layout.app>
