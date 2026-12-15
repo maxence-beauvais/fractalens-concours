@@ -1,5 +1,6 @@
 {{-- Links of the navigation bar (shared by the desktop and mobile menus). --}}
 <x-layout.nav-link route="home" icon="fa-house">Accueil</x-layout.nav-link>
+<x-layout.nav-link route="images.index" icon="fa-images">Catalogue</x-layout.nav-link>
 
 @auth
     @if (Route::has('profile.show'))
