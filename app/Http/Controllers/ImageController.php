@@ -8,6 +8,7 @@ use App\Http\Requests\StoreImageRequest;
 use App\Models\Image;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 /**
  * Manages the fractal images submitted to the contest.
@@ -18,6 +19,30 @@ use Illuminate\View\View;
  */
 class ImageController extends Controller
 {
+
+    /** Number of images displayed on each page of the catalogue. */
+    private const int CATALOGUE_PAGE_SIZE = 12;
+
+    /**
+     * Shows the catalogue of all the submitted images, from the most recent
+     * to the oldest, optionally filtered by category (?category=julia).
+     * An unknown category is ignored.
+     */
+    public function index(Request $request): View
+    {
+        $category = $request->enum('category', Category::class);
+
+        return view('images.index', [
+            'category' => $category,
+            'images' => Image::query()
+                ->with('author')
+                ->inCategory($category)
+                ->latest()
+                ->paginate(self::CATALOGUE_PAGE_SIZE)
+                ->withQueryString(),
+        ]);
+    }
+
     /**
      * Shows the details page of an image, with its reviews
      * from the most recent to the oldest.

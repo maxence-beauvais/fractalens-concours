@@ -10,9 +10,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+
 // The catalogue, the ranking and the details pages are open to everyone, like the home page.
 Route::get('/images', [ImageController::class, 'index'])->name('images.index');
 Route::get('/classement', RankingController::class)->name('ranking');
+
+
 Route::get('/images/{image}', [ImageController::class, 'show'])
     ->whereNumber('image')
     ->name('images.show');
