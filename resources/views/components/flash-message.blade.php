@@ -7,6 +7,9 @@
         'profile-information-updated' => 'Votre profil a été mis à jour.',
         'password-updated' => 'Votre mot de passe a été modifié.',
         'image-submitted' => 'Votre image a été soumise au concours.',
+        'review-created' => 'Votre avis a été publié.',
+        'review-updated' => 'L\'avis a été modifié.',
+        'review-deleted' => 'L\'avis a été supprimé.',
     ];
     $status = session('status');
 @endphp
