@@ -1,6 +1,6 @@
 @startuml
 'https://plantuml.com/ie-diagram
-' Système d'information - Sprint 9 : gestion des images fractales
+' Système d'information - Sprint 10 : avis sur les images
 
 hide circle
 skinparam linetype ortho
@@ -38,16 +38,41 @@ entity "Image" as image {
   updated_at : DATETIME
 }
 
+entity "Review (Avis)" as review {
+  * id : INTEGER <<generated>>
+  --
+  * user_id : INTEGER <<FK>>
+  * image_id : INTEGER <<FK>>
+  * content : TEXT
+  * rating : TINYINT UNSIGNED <<entre 1 et 5>>
+  created_at : DATETIME
+  updated_at : DATETIME
+  --
+  <<unique(user_id, image_id)>>
+}
+
 note right of image
   Modèle complet (Sprint 9).
   Les fichiers sont stockés sur le serveur
   (images/thumbnail et images/large) :
   la base ne contient que leurs chemins.
   average_rating sera calculée à partir
-  des avis au Sprint 10.
+  des avis au Sprint 11.
+end note
+
+note bottom of review
+  Un avis associe un·e utilisateur·rice et une image.
+  Contrainte d'unicité : un seul avis par
+  utilisateur·rice et par image.
+  Règle métier (ReviewPolicy) : pas d'avis
+  sur sa propre image.
 end note
 
 ' Un utilisateur soumet 0 ou plusieurs images ;
 ' une image a exactement un auteur.
 user ||--o{ image : soumet
+' Un utilisateur rédige 0 ou plusieurs avis (au plus un par image) ;
+' une image reçoit 0 ou plusieurs avis.
+user ||--o{ review : rédige
+image ||--o{ review : reçoit
 @enduml

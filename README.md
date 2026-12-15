@@ -72,6 +72,16 @@ The uploaded images are limited to 1 MB (thumbnail) and 2 MB (large image), whic
 `upload_max_filesize` of PHP (2 MB). To accept larger files, raise `upload_max_filesize` and `post_max_size` in
 `php.ini`, then the limits of `App\Http\Requests\StoreImageRequest`.
 
+## Features (Sprint 10)
+
+- Details page of an image (`/images/{image}`, route name: `images.show`), open to everyone: large image, title,
+  description, command line, dimension, category, author and creation date. The image cards of the home and profile
+  pages link to this page.
+- Reviews (a text and a rating from 1 to 5) given by the authenticated users on the details page, displayed from the
+  most recent to the oldest.
+- A user gives at most one review per image (unique index) and cannot review their own image. Only the author of a
+  review can update or delete it, as well as the administrators (`App\Policies\ReviewPolicy`).
+
 ## Team
 
 This project has been developed by:

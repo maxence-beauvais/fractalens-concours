@@ -30,6 +30,18 @@ Le modèle minimal de `Image` est remplacé par son modèle complet (migration `
 - la date de création est le `created_at` géré par Laravel ;
 - l'association avec `User` ne change pas : l'auteur·e est l'utilisateur·rice connecté·e qui soumet l'image.
 
+## Sprint 10
+
+Ajout de l'entité `Review` (avis), qui associe un·e utilisateur·rice et une image (migration `create_reviews_table`) :
+
+- un avis porte un texte (`content`), une note entière (`rating`, de 1 à 5) et une date de publication (`created_at`) ;
+- l'index unique sur le couple (`user_id`, `image_id`) garantit, au niveau de la base de données, qu'un·e
+  utilisateur·rice ne donne qu'un seul avis par image ;
+- la règle « pas d'avis sur sa propre image » dépend des deux entités : elle n'est pas une contrainte de la base mais
+  une règle d'autorisation, vérifiée par la `ReviewPolicy` ;
+- la suppression d'un compte ou d'une image supprime ses avis (`ON DELETE CASCADE`) ;
+- `average_rating` reste temporaire : elle sera calculée à partir des avis au Sprint 11.
+
 Les tables techniques de Laravel (`sessions`, `cache`, `jobs`, `password_reset_tokens`, `passkeys`) ne font pas partie
 du système d'information métier et ne sont donc pas représentées.
 
@@ -61,5 +73,13 @@ du système d'information métier et ne sont donc pas représentées.
 | `Image` | `user_id`                   | INTEGER      | Clé étrangère vers `User.id`, obligatoire, cascade  |
 | `Image` | `created_at`                | DATETIME     | Date de création, gérée par Laravel                 |
 | `Image` | `updated_at`                | DATETIME     | Géré par Laravel                                    |
+| `Review`| `id`                        | INTEGER      | Clé primaire, auto-incrémentée                      |
+| `Review`| `user_id`                   | INTEGER      | Clé étrangère vers `User.id`, obligatoire, cascade  |
+| `Review`| `image_id`                  | INTEGER      | Clé étrangère vers `Image.id`, obligatoire, cascade |
+| `Review`| `content`                   | TEXT         | Obligatoire (2000 caractères maximum)               |
+| `Review`| `rating`                    | TINYINT      | Obligatoire, entier entre 1 et 5                    |
+| `Review`| `created_at`                | DATETIME     | Date de publication, gérée par Laravel              |
+| `Review`| `updated_at`                | DATETIME     | Géré par Laravel                                    |
+| `Review`| (`user_id`, `image_id`)     |              | Unique : un seul avis par utilisateur·rice et image |
 
 Table: Dictionnaire des données.
