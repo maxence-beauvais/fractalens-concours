@@ -82,6 +82,16 @@ The uploaded images are limited to 1 MB (thumbnail) and 2 MB (large image), whic
 - A user gives at most one review per image (unique index) and cannot review their own image. Only the author of a
   review can update or delete it, as well as the administrators (`App\Policies\ReviewPolicy`).
 
+## Features (Sprint 11)
+
+- Catalogue of all the submitted images (`/images`, route name: `images.index`), paginated, from the most recent to
+  the oldest.
+- Ranking of the best rated images (`/classement`, route name: `ranking`), by average rating, with the number of
+  reviews of each image.
+- Both pages can be filtered by category (`?category=julia`, `mandelbrot` or `libre`), are open to everyone and link
+  to the details page of each image.
+- The average rating of an image is computed from its reviews (it is no longer stored in the database).
+
 ## Team
 
 This project has been developed by:
