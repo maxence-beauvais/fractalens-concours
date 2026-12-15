@@ -7,10 +7,15 @@
 @php
     $ratings = [
         5 => '5 / 5 - Excellent',
+        4.5 => '4,5 / 5 - Excellent',
         4 => '4 / 5 - Très bien',
+        3.5 => '3,5 / 5 - Très bien',
         3 => '3 / 5 - Bien',
+        2.5 => '2,5 / 5 - Bien',
         2 => '2 / 5 - Moyen',
+        1.5 => '1,5 / 5 - Moyen',
         1 => '1 / 5 - Décevant',
+        0.5 => '0,5 / 5 - Décevant'
     ];
 @endphp
 <form method="POST" action="{{ $action }}" {{ $attributes }}>
