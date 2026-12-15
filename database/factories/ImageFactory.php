@@ -34,17 +34,8 @@ class ImageFactory extends Factory
             'category' => $category,
             'thumbnail_path' => Image::THUMBNAIL_DIRECTORY.'/'.fake()->uuid().'.png',
             'large_path' => Image::LARGE_DIRECTORY.'/'.fake()->uuid().'.png',
-            'average_rating' => fake()->optional(0.8)->randomFloat(1, 0, 5),
             'user_id' => User::factory(),
         ];
-    }
-
-    /**
-     * Indicate that the image has not been rated yet.
-     */
-    public function unrated(): static
-    {
-        return $this->state(fn () => ['average_rating' => null]);
     }
 
     /**
