@@ -3,13 +3,16 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RankingController;
 use App\Http\Controllers\ReviewController;
 use App\Models\Review;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
-// The details page of an image is open to everyone, like the home page.
+// The catalogue, the ranking and the details pages are open to everyone, like the home page.
+Route::get('/images', [ImageController::class, 'index'])->name('images.index');
+Route::get('/classement', RankingController::class)->name('ranking');
 Route::get('/images/{image}', [ImageController::class, 'show'])
     ->whereNumber('image')
     ->name('images.show');
