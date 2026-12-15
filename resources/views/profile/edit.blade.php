@@ -49,7 +49,7 @@
         @if ($isOwnProfile)
             <div class="mb-4 flex justify-end">
                 <a href="{{ route('images.create') }}"
-                   class="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-amber-700">
+                   class="shine inline-flex items-center gap-2 rounded-lg bg-fractal bg-left px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-orange-500/20 transition-all duration-500 hover:bg-right hover:shadow-lg hover:-translate-y-0.5">
                     <i class="fa-solid fa-upload"></i> Soumettre une image
                 </a>
             </div>

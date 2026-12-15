@@ -4,7 +4,7 @@
     Usage: <x-review-card :review="$review"/>
 --}}
 @props(['review'])
-<article {{ $attributes->merge(['class' => 'rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200']) }}>
+<article {{ $attributes->merge(['class' => 'rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200 transition duration-300 hover:shadow-md hover:ring-amber-300']) }}>
     <header class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-stone-900">
             <strong>{{ $review->author->name }}</strong>

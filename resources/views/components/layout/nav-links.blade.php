@@ -11,7 +11,7 @@
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit"
-                class="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-amber-50 hover:bg-amber-500 transition">
+                class="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-amber-50 transition duration-200 hover:bg-white/15 hover:-translate-y-0.5">
             <i class="fa-solid fa-right-from-bracket"></i>
             Déconnexion
         </button>
