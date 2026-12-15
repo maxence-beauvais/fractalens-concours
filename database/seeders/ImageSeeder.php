@@ -63,12 +63,13 @@ class ImageSeeder extends Seeder
             'to' => [fake()->numberBetween(0, 255), fake()->numberBetween(0, 255), fake()->numberBetween(0, 255)],
         ];
 
+        // The dimension is given before the category, so that the command line
+        // built by the category state matches the real size of the image.
         Image::factory()
             ->for($author, 'author')
+            ->state(['width' => self::LARGE_SIZE[0], 'height' => self::LARGE_SIZE[1]])
             ->category($category)
             ->create([
-                'width' => self::LARGE_SIZE[0],
-                'height' => self::LARGE_SIZE[1],
                 'thumbnail_path' => $this->store(Image::THUMBNAIL_DIRECTORY, $category, $parameters, self::THUMBNAIL_SIZE),
                 'large_path' => $this->store(Image::LARGE_DIRECTORY, $category, $parameters, self::LARGE_SIZE),
             ]);

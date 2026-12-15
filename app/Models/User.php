@@ -57,4 +57,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Image::class);
     }
+
+    /**
+     * The reviews written by the user.
+     *
+     * @return HasMany<Review, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }
