@@ -1,9 +1,9 @@
 <x-layout.app :title="$image->title">
     <article class="grid gap-8 lg:grid-cols-5">
         <img src="{{ $image->largeUrl() }}" alt="{{ $image->title }}"
-             class="w-full h-auto rounded-xl bg-stone-200 shadow lg:col-span-3">
+             class="w-full h-auto rounded-xl bg-stone-200 shadow-xl shadow-stone-900/10 lg:col-span-3 animate-zoom-in">
 
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-2 animate-fade-in-up [animation-delay:150ms]">
             <div class="flex flex-wrap items-center gap-3">
                 <h1 class="text-3xl font-bold text-stone-900">{{ $image->title }}</h1>
                 <x-category-badge :category="$image->category"/>

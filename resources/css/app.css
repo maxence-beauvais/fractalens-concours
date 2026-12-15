@@ -6,5 +6,186 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /*
+     * Animations, usable as utilities: animate-fade-in-up, animate-gradient, ...
+     * The entrance animations use the "backwards" fill mode: once finished, they
+     * no longer hold the transform, so that the 3D tilt of the cards can apply.
+     */
+    --animate-fade-in: fade-in 0.5s ease-out backwards;
+    --animate-fade-in-up: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-slide-down: slide-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-zoom-in: zoom-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-gradient: gradient-shift 12s ease infinite;
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-spin-slow: spin 12s linear infinite;
+    --animate-shine: shine 0.9s ease;
+
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(1rem); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slide-down {
+        from { opacity: 0; transform: translateY(-0.75rem); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoom-in {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-0.6rem); }
+    }
+
+    @keyframes shine {
+        from { transform: translateX(-120%) skewX(-20deg); }
+        to { transform: translateX(220%) skewX(-20deg); }
+    }
 }
+
 [x-cloak] { display: none !important; }
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Soft warm halos behind the pages of the main layout. */
+    body {
+        background-image:
+            radial-gradient(60rem 30rem at 100% -10%, --alpha(var(--color-amber-200) / 35%), transparent 70%),
+            radial-gradient(50rem 25rem at -10% 10%, --alpha(var(--color-rose-200) / 25%), transparent 70%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background-color: var(--color-amber-300);
+        color: var(--color-stone-900);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-amber-500);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* Animated gradient used by the navigation bar and the main buttons. */
+    .bg-fractal {
+        background-image: linear-gradient(
+            120deg,
+            var(--color-amber-500),
+            var(--color-orange-600),
+            var(--color-rose-600),
+            var(--color-amber-600)
+        );
+        background-size: 300% 300%;
+    }
+
+    /* Black background with moving amber, orange and rose glows (the colours of the logo). */
+    .bg-fractal-dark {
+        background-color: var(--color-stone-950);
+        background-image:
+            radial-gradient(40% 50% at 15% 20%, --alpha(var(--color-orange-600) / 45%), transparent),
+            radial-gradient(35% 45% at 85% 80%, --alpha(var(--color-rose-600) / 40%), transparent),
+            radial-gradient(30% 40% at 75% 15%, --alpha(var(--color-amber-500) / 30%), transparent),
+            radial-gradient(30% 40% at 30% 90%, --alpha(var(--color-amber-600) / 25%), transparent);
+        background-size: 200% 200%;
+    }
+
+    /* Children appear one after the other (grids of cards, lists of reviews). */
+    .stagger > * {
+        animation: var(--animate-fade-in-up);
+    }
+
+    .stagger > *:nth-child(2) { animation-delay: 60ms; }
+    .stagger > *:nth-child(3) { animation-delay: 120ms; }
+    .stagger > *:nth-child(4) { animation-delay: 180ms; }
+    .stagger > *:nth-child(5) { animation-delay: 240ms; }
+    .stagger > *:nth-child(6) { animation-delay: 300ms; }
+    .stagger > *:nth-child(n + 7) { animation-delay: 360ms; }
+
+    /* Light reflection crossing an element on hover (buttons). */
+    .shine {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .shine::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent);
+        transform: translateX(-120%) skewX(-20deg);
+        pointer-events: none;
+    }
+
+    .shine:hover::after {
+        animation: var(--animate-shine);
+    }
+
+    /* Light spot following the pointer (position given by effects.js in --mx / --my). */
+    .spotlight {
+        position: relative;
+    }
+
+    .spotlight::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        background: radial-gradient(
+            16rem circle at var(--mx, 50%) var(--my, 50%),
+            rgb(255 255 255 / 40%),
+            transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        mix-blend-mode: soft-light;
+    }
+
+    .spotlight:hover::before {
+        opacity: 1;
+    }
+
+    /* Sections revealed on scroll (only once effects.js is running). */
+    .has-effects [data-reveal] {
+        opacity: 0;
+        transform: translateY(2rem);
+        transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .has-effects [data-reveal].is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Respect the users who ask their system to reduce the motion. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}

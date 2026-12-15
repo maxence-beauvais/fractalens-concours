@@ -33,7 +33,7 @@
             @endauth
         </div>
 
-        <div class="space-y-4 lg:col-span-3">
+        <div class="stagger space-y-4 lg:col-span-3">
             @forelse ($reviews as $review)
                 <x-review-card :review="$review"/>
             @empty

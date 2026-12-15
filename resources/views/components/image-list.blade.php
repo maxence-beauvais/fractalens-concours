@@ -8,7 +8,7 @@
         {{ $empty }}
     </p>
 @else
-    <div {{ $attributes->merge(['class' => 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3']) }}>
+    <div {{ $attributes->merge(['class' => 'stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3']) }}>
         @foreach ($images as $image)
             <x-image-card :image="$image"/>
         @endforeach

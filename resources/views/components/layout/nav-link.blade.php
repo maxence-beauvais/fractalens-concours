@@ -8,9 +8,9 @@
 <a href="{{ route($route) }}"
    @if ($active) aria-current="page" @endif
     {{ $attributes->class([
-        'flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition',
-        'bg-amber-700 text-white' => $active,
-        'text-amber-50 hover:bg-amber-500' => ! $active,
+        'flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition duration-200',
+        'bg-white/20 text-white ring-1 ring-white/30' => $active,
+        'text-amber-50 hover:bg-white/15 hover:-translate-y-0.5' => ! $active,
     ]) }}>
     @if ($icon)
         <i class="fa-solid {{ $icon }}"></i>

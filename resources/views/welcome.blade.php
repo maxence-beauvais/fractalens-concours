@@ -1,9 +1,9 @@
 <x-layout.app title="Accueil">
     {{-- Contest presentation --}}
-    <section class="grid gap-8 lg:grid-cols-2 items-center">
-        <div>
-            <h1 class="text-3xl font-bold text-stone-900 mb-4">Concours d'images fractales</h1>
-            <p class="text-lg mb-4">
+    <section class="grid gap-8 overflow-hidden rounded-3xl bg-fractal-dark animate-gradient p-8 text-stone-200 shadow-2xl shadow-stone-950/30 ring-1 ring-white/10 sm:p-12 lg:grid-cols-2 items-center">
+        <div class="animate-fade-in-up">
+            <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-4 bg-fractal animate-gradient bg-clip-text text-transparent">Concours d'images fractales</h1>
+            <p class="text-lg mb-6 text-stone-300">
                 Bienvenue sur le concours FractaLens ! Générez vos plus belles fractales avec la
                 bibliothèque FractaLens, partagez-les avec les autres participant·e·s et votez pour
                 vos images préférées.
@@ -11,10 +11,10 @@
 
             @guest
                 <div class="flex flex-wrap gap-3">
-                    <a href="{{ route('register') }}" class="rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700">
+                    <a href="{{ route('register') }}" class="shine rounded-md bg-fractal bg-left px-4 py-2 font-medium text-white shadow-md shadow-orange-500/20 transition-all duration-500 hover:bg-right hover:shadow-lg hover:-translate-y-0.5">
                         <i class="fa-solid fa-user-plus"></i> Participer au concours
                     </a>
-                    <a href="{{ route('login') }}" class="rounded-md px-4 py-2 font-medium text-amber-700 ring-1 ring-amber-600 hover:bg-amber-50">
+                    <a href="{{ route('login') }}" class="rounded-md px-4 py-2 font-medium text-white ring-1 ring-white/30 backdrop-blur transition duration-200 hover:bg-white/10 hover:-translate-y-0.5">
                         J'ai déjà un compte
                     </a>
                 </div>
@@ -25,19 +25,19 @@
                     Bonjour <strong>{{ auth()->user()->name }}</strong> !
                     @if (Route::has('profile.show'))
                         Retrouvez vos informations sur
-                        <a href="{{ route('profile.show') }}" class="text-amber-700 underline">votre profil</a>
-                        et vos images <a href="#mes-images" class="text-amber-700 underline">plus bas</a>.
+                        <a href="{{ route('profile.show') }}" class="text-amber-300 underline decoration-amber-300/50 hover:decoration-amber-300">votre profil</a>
+                        et vos images <a href="#mes-images" class="text-amber-300 underline decoration-amber-300/50 hover:decoration-amber-300">plus bas</a>.
                     @endif
                 </p>
             @endauth
         </div>
 
         <img src="{{ Vite::asset('resources/images/fractalens-concours.png') }}" alt="Fractale FractaLens"
-             class="w-full h-auto rounded-xl shadow">
+             class="w-full h-auto rounded-2xl ring-1 ring-white/20 shadow-[0_0_60px_rgb(249_115_22/0.35)] animate-float">
     </section>
 
     {{-- Contest rules --}}
-    <section class="mt-12 rounded-xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
+    <section data-reveal class="mt-12 rounded-xl bg-white/90 p-6 shadow-sm ring-1 ring-stone-200 backdrop-blur">
         <h2 class="text-2xl font-semibold text-stone-900 mb-4">
             <i class="fa-solid fa-scale-balanced text-amber-600"></i> Règles de participation
         </h2>
@@ -52,7 +52,7 @@
     </section>
 
     {{-- Random selection of submitted images --}}
-    <section class="mt-12">
+    <section data-reveal class="mt-12">
         <h2 class="text-2xl font-semibold text-stone-900 mb-6">
             <i class="fa-solid fa-shuffle text-amber-600"></i> Quelques images du concours
         </h2>
@@ -61,7 +61,7 @@
 
     {{-- Images of the authenticated user --}}
     @auth
-        <section id="mes-images" class="mt-12">
+        <section id="mes-images" data-reveal class="mt-12">
             <h2 class="text-2xl font-semibold text-stone-900 mb-6">
                 <i class="fa-solid fa-images text-amber-600"></i> Mes images
             </h2>
