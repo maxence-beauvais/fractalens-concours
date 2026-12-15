@@ -69,6 +69,8 @@ return [
         'category' => 'catégorie',
         'thumbnail' => 'vignette',
         'large' => 'image en grande taille',
+        'rating' => 'note',
+        'content' => 'avis',
     ],
 
 ];
