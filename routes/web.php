@@ -3,6 +3,8 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
+use App\Models\Review;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -27,4 +29,19 @@ Route::middleware('auth')->group(function () {
     // Submission of a fractal image.
     Route::get('/images/create', [ImageController::class, 'create'])->name('images.create');
     Route::post('/images', [ImageController::class, 'store'])->name('images.store');
+
+    // Reviews: nobody reviews their own image or reviews an image twice (ReviewPolicy::create),
+    // and only the author of a review or an administrator can change it (ReviewPolicy::update/delete).
+    Route::post('/images/{image}/reviews', [ReviewController::class, 'store'])
+        ->can('create', [Review::class, 'image'])
+        ->name('reviews.store');
+    Route::get('/reviews/{review}/edit', [ReviewController::class, 'edit'])
+        ->can('update', 'review')
+        ->name('reviews.edit');
+    Route::put('/reviews/{review}', [ReviewController::class, 'update'])
+        ->can('update', 'review')
+        ->name('reviews.update');
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])
+        ->can('delete', 'review')
+        ->name('reviews.destroy');
 });
