@@ -5,17 +5,31 @@ namespace App\Http\Controllers;
 use App\Actions\Images\SubmitImage;
 use App\Enums\Category;
 use App\Http\Requests\StoreImageRequest;
+use App\Models\Image;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
  * Manages the fractal images submitted to the contest.
  *
- * Access control: the routes of this controller are reserved to the
- * authenticated users by the "auth" middleware (see routes/web.php).
+ * Access control: the details page is open to everyone, the submission
+ * of an image is reserved to the authenticated users by the "auth"
+ * middleware (see routes/web.php).
  */
 class ImageController extends Controller
 {
+    /**
+     * Shows the details page of an image, with its reviews
+     * from the most recent to the oldest.
+     */
+    public function show(Image $image): View
+    {
+        return view('images.show', [
+            'image' => $image->load('author'),
+            'reviews' => $image->reviews()->with('author')->latest()->get(),
+        ]);
+    }
+
     /**
      * Shows the form used to submit an image.
      */
