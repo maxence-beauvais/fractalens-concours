@@ -41,12 +41,56 @@ Or (if you prefer to use Vite for hot module replacement):
 composer run dev
 ```
 
-Actually, the application has 2 layouts: an application layout (`app.blade.php`) and a guest layout (`guest.blade.php`)
-for the authentication pages. The application layout is used for the welcome page and dashboard, and the guest layout is
-used for the authentication pages (login, register, etc.).  
-The welcome page is accessible at `/` (route name: `home`).
-The login and register pages are accessible at `/login` and `/register` respectively (actually empty, not implemented
-yet), and the dashboard page is accessible at `/dashboard` (only for authenticated users).
+To get fake data (users, a test administrator and fractal images with generated thumbnails), seed the database and
+create the link to the public storage (needed to display the thumbnails):
+
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+```
+
+## Features (Sprint 8)
+
+- Home page (`/`, route name: `home`), accessible to everyone: presentation of the contest, its rules, a random
+  selection of submitted images (title, author, average rating) and, for an authenticated user, their own images.
+- Registration, login and logout with Fortify.
+- Profile management (personal information and password), reserved to authenticated users.
+- Administrator role (`admin` attribute on `User`): an administrator can edit any profile.
+- Layouts and reusable Blade components (`resources/views/components`).
+- Information system: see `attendus/systeme-information.md`.
+
+## Features (Sprint 9)
+
+- Complete model of the fractal images: title, description, command line, dimension, category (Julia, Mandelbrot or
+  Libre), author, creation date, thumbnail and large image.
+- Submission form (`/images/create`, route name: `images.create`), reserved to authenticated users and reachable from
+  the profile page. The uploaded files are stored in `storage/app/public/images/thumbnail` and
+  `storage/app/public/images/large`; only their paths are saved in the database.
+- List of the images submitted by a user on their profile page.
+
+The uploaded images are limited to 1 MB (thumbnail) and 2 MB (large image), which matches the default
+`upload_max_filesize` of PHP (2 MB). To accept larger files, raise `upload_max_filesize` and `post_max_size` in
+`php.ini`, then the limits of `App\Http\Requests\StoreImageRequest`.
+
+## Features (Sprint 10)
+
+- Details page of an image (`/images/{image}`, route name: `images.show`), open to everyone: large image, title,
+  description, command line, dimension, category, author and creation date. The image cards of the home and profile
+  pages link to this page.
+- Reviews (a text and a rating from 1 to 5) given by the authenticated users on the details page, displayed from the
+  most recent to the oldest.
+- A user gives at most one review per image (unique index) and cannot review their own image. Only the author of a
+  review can update or delete it, as well as the administrators (`App\Policies\ReviewPolicy`).
+
+## Features (Sprint 11)
+
+- Catalogue of all the submitted images (`/images`, route name: `images.index`), paginated, from the most recent to
+  the oldest.
+- Ranking of the best rated images (`/classement`, route name: `ranking`), by average rating, with the number of
+  reviews of each image.
+- Both pages can be filtered by category (`?category=julia`, `mandelbrot` or `libre`), are open to everyone and link
+  to the details page of each image.
+- The average rating of an image is computed from its reviews (it is no longer stored in the database).
 
 ## Team
 
@@ -56,3 +100,4 @@ This project has been developed by:
 - Dubreucq Kevin (initials: DK)
 - Vanstraceele Lucas (initials: VL)
 - Barloy Thomas (initials: BT)
+

@@ -1,39 +1,78 @@
 @startuml
 'https://plantuml.com/ie-diagram
+' Système d'information - version finale (Sprint 11)
 
 hide circle
 skinparam linetype ortho
 
-entity "Client" as client {
+entity "User" as user {
   * id : INTEGER <<generated>>
   --
-  nom : VARCHAR(100)
-  email : VARCHAR(150)
+  * name : VARCHAR(255)
+  * email : VARCHAR(255) <<unique>>
+  email_verified_at : DATETIME
+  * password : VARCHAR(255)
+  remember_token : VARCHAR(100)
+  * admin : BOOLEAN
+  two_factor_secret : TEXT
+  two_factor_recovery_codes : TEXT
+  two_factor_confirmed_at : DATETIME
+  created_at : DATETIME
+  updated_at : DATETIME
 }
 
-entity "Commande" as commande {
+entity "Image" as image {
   * id : INTEGER <<generated>>
   --
-  date_commande : DATETIME
-  * client_id : INTEGER <<FK>>
+  * title : VARCHAR(255)
+  * description : TEXT
+  * command_line : TEXT
+  * width : INTEGER UNSIGNED
+  * height : INTEGER UNSIGNED
+  * category : VARCHAR(20) <<julia | mandelbrot | libre>> <<index>>
+  * thumbnail_path : VARCHAR(255)
+  * large_path : VARCHAR(255)
+  * user_id : INTEGER <<FK>>
+  created_at : DATETIME
+  updated_at : DATETIME
 }
 
-entity "Produit" as produit {
+entity "Review (Avis)" as review {
   * id : INTEGER <<generated>>
   --
-  nom : VARCHAR(100)
-  prix : DECIMAL(8,2)
-}
-
-entity "Ligne_commande" as ligne {
-  * commande_id : INTEGER <<FK>>
-  * produit_id : INTEGER <<FK>>
+  * user_id : INTEGER <<FK>>
+  * image_id : INTEGER <<FK>>
+  * content : TEXT
+  * rating : TINYINT UNSIGNED <<entre 1 et 5>>
+  created_at : DATETIME
+  updated_at : DATETIME
   --
-  quantite : INTEGER
-  prix_unitaire : DECIMAL(8,2)
+  <<unique(user_id, image_id)>>
 }
 
-client ||--o{ commande
-commande ||--o{ ligne
-produit ||--o{ ligne
+note right of image
+  Modèle complet (Sprint 9).
+  Les fichiers sont stockés sur le serveur
+  (images/thumbnail et images/large) :
+  la base ne contient que leurs chemins.
+  La note moyenne et le nombre d'avis ne sont
+  pas stockés : ils sont calculés à partir
+  des avis (AVG et COUNT sur Review).
+end note
+
+note bottom of review
+  Un avis associe un·e utilisateur·rice et une image.
+  Contrainte d'unicité : un seul avis par
+  utilisateur·rice et par image.
+  Règle métier (ReviewPolicy) : pas d'avis
+  sur sa propre image.
+end note
+
+' Un utilisateur soumet 0 ou plusieurs images ;
+' une image a exactement un auteur.
+user ||--o{ image : soumet
+' Un utilisateur rédige 0 ou plusieurs avis (au plus un par image) ;
+' une image reçoit 0 ou plusieurs avis.
+user ||--o{ review : rédige
+image ||--o{ review : reçoit
 @enduml
