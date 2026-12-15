@@ -7,6 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+// The details page of an image is open to everyone, like the home page.
+Route::get('/images/{image}', [ImageController::class, 'show'])
+    ->whereNumber('image')
+    ->name('images.show');
+
 // Pages reserved to authenticated users: a guest is redirected to the login page.
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
