@@ -42,6 +42,25 @@ Ajout de l'entité `Review` (avis), qui associe un·e utilisateur·rice et une i
 - la suppression d'un compte ou d'une image supprime ses avis (`ON DELETE CASCADE`) ;
 - `average_rating` reste temporaire : elle sera calculée à partir des avis au Sprint 11.
 
+## Sprint 11 (version finale)
+
+Aucune nouvelle entité : le catalogue et le classement exploitent les données déjà modélisées.
+
+- La colonne `average_rating` de `Image` est supprimée (migration `drop_average_rating_from_images_table`). La note
+  moyenne d'une image et son nombre d'avis sont désormais **calculés** à partir des avis, par des sous-requêtes `AVG`
+  et `COUNT` ajoutées à toutes les requêtes sur les images (portée globale `rating` du modèle `Image`). On ne stocke
+  pas deux fois la même information : la moyenne est toujours à jour, sans recalcul à chaque avis.
+- L'index sur `category` sert au filtrage par catégorie du catalogue et du classement.
+
+## Évolution au fil des sprints
+
+| Sprint | `User` | `Image` | `Review` (avis) |
+|--------|--------|---------|-----------------|
+| 8 | Entité de Fortify + attribut `admin` | Modèle minimal : titre, vignette, note moyenne stockée | - |
+| 9 | - | Modèle complet : description, ligne de commande, dimension, catégorie, grande image | - |
+| 10 | Rédige des avis | Reçoit des avis | Nouvelle entité : texte, note, date, un seul avis par utilisateur·rice et par image |
+| 11 | - | Note moyenne calculée à partir des avis (colonne supprimée) | Sert au calcul de la note moyenne et du nombre d'avis |
+
 Les tables techniques de Laravel (`sessions`, `cache`, `jobs`, `password_reset_tokens`, `passkeys`) ne font pas partie
 du système d'information métier et ne sont donc pas représentées.
 
@@ -69,7 +88,6 @@ du système d'information métier et ne sont donc pas représentées.
 | `Image` | `category`                  | VARCHAR(20)  | Obligatoire, `julia`, `mandelbrot` ou `libre`, index|
 | `Image` | `thumbnail_path`            | VARCHAR(255) | Obligatoire (chemin dans `images/thumbnail`)        |
 | `Image` | `large_path`                | VARCHAR(255) | Obligatoire (chemin dans `images/large`)            |
-| `Image` | `average_rating`            | DECIMAL(3,1) | Facultatif (entre 0 et 5), temporaire               |
 | `Image` | `user_id`                   | INTEGER      | Clé étrangère vers `User.id`, obligatoire, cascade  |
 | `Image` | `created_at`                | DATETIME     | Date de création, gérée par Laravel                 |
 | `Image` | `updated_at`                | DATETIME     | Géré par Laravel                                    |

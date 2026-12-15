@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Image;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,7 +23,9 @@ class HomePageTest extends TestCase
 
     public function test_home_page_shows_title_author_and_rating_of_images(): void
     {
-        $image = Image::factory()->create(['title' => 'Julia dorée', 'average_rating' => 4.5]);
+        $image = Image::factory()->create(['title' => 'Julia dorée']);
+        Review::factory()->for($image)->rating(4)->create();
+        Review::factory()->for($image)->rating(5)->create();
 
         $this->get(route('home'))
             ->assertOk()
@@ -42,7 +45,7 @@ class HomePageTest extends TestCase
 
     public function test_unrated_image_is_displayed_as_such(): void
     {
-        Image::factory()->unrated()->create();
+        Image::factory()->create();
 
         $this->get(route('home'))->assertSee('Pas encore noté');
     }

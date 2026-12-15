@@ -20,6 +20,10 @@ use Illuminate\Support\Facades\Storage;
  * "images/thumbnail" and "images/large" directories: the database
  * only contains their paths.
  *
+ * The average rating and the number of reviews are not stored: they are
+ * computed from the reviews each time images are retrieved ("rating"
+ * global scope), so that they are always up to date.
+ *
  * @property int $id
  * @property string $title
  * @property string $description
@@ -29,7 +33,8 @@ use Illuminate\Support\Facades\Storage;
  * @property Category $category
  * @property string $thumbnail_path
  * @property string $large_path
- * @property float|null $average_rating
+ * @property-read float|null $average_rating average of the ratings of the reviews, null without review
+ * @property-read int $reviews_count number of reviews
  * @property int $user_id
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -43,7 +48,6 @@ use Illuminate\Support\Facades\Storage;
     'category',
     'thumbnail_path',
     'large_path',
-    'average_rating',
 ])]
 class Image extends Model
 {
@@ -55,6 +59,18 @@ class Image extends Model
 
     /** Directory of the public disk where the large images are stored. */
     public const string LARGE_DIRECTORY = 'images/large';
+
+    /**
+     * Adds to every query on the images their average rating and their
+     * number of reviews, computed by the database from the reviews
+     * (AVG and COUNT subqueries).
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('rating', function (Builder $query): void {
+            $query->withAvg('reviews as average_rating', 'rating')->withCount('reviews');
+        });
+    }
 
     /**
      * Get the attributes that should be cast.
