@@ -140,6 +140,19 @@ class Image extends Model
     }
 
     /**
+     * Scope keeping only the images of the given category.
+     * Without category (null), every image is kept: this scope is
+     * shared by the catalogue and the ranking to filter their images.
+     *
+     * @param  Builder<Image>  $query
+     * @return Builder<Image>
+     */
+    public function scopeInCategory(Builder $query, ?Category $category): Builder
+    {
+        return $query->when($category, fn (Builder $query) => $query->where('category', $category));
+    }
+
+    /**
      * Scope selecting a random sample of images, with their author.
      *
      * @param  Builder<Image>  $query
